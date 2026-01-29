@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <br>
+    <br>
+    <form method="post">
+        {% csrf_token %}
+        <h1 align="center">Admin Registration</h1>
+        <table  cellpadding="10" cellspacing="0" align="center" border="" >
+         
+            <tr>
+                <td>Name</td>
+                <td><input type="text" name="txtname"  placeholder="Enter Name"  value="{{ editdata.admin_name|default_if_none:'' }}" required>
+            </tr>
+           
+            <tr>
+                <td>Email</td>
+                <td><input type="email" name="txtemail"  placeholder="Enter Email"  value="{{ editdata.admin_email|default_if_none:'' }}" required></td>
+            </tr>
+            <tr>
+                <td>Password</td>
+                <td><input type="password" name="txtpassword"  placeholder="Enter Password"  value="{{ editdata.admin_password|default_if_none:'' }}" required></td>
+            </tr>
+            <tr>
+                <td colspan="2" align="center">
+                <input type="submit" name="btnsave" value="Save">
+                <input type="reset" name="btnsave" value="Cancel">
+            </td>
+            </tr>
+    
+            </table>             
+
+        </form>
+        <br>
+        <br> 
+        <table border="2" align="center" cellpadding="10">
+            <tr>
+                <th>Sl.No</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Action</th>
+            </tr>
+            {% for i in admin %}
+            <tr>
+                <td>{{forloop.counter}}</td>
+                <td>{{i.admin_name}}</td>
+                <td>{{i.admin_email}}</td>
+                <td><a href="{% url 'Admin:deleteAdmin' i.id %}">Delete</a>
+                    <a href="{% url 'Admin:updateAdmin' i.id %}">Edit</a></td>
+            </tr>
+            {% endfor %}
+    
+        </table>
+    </body>
+    </html>  
+    
+
+    

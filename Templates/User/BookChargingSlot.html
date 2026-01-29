@@ -1,0 +1,203 @@
+<!-- templates/User/BookChargingSlot.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Charging Slot</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <style>
+        table { border-collapse: collapse; width: 80%; margin: 20px auto; }
+        th, td { padding: 10px; text-align: center; border: 1px solid #ddd; }
+        th { background-color: #f2f2f2; }
+        a { text-decoration: none; color: #007bff; cursor: pointer; }
+        a:hover { text-decoration: underline; }
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); }
+        .modal-content { background: white; width: 50%; margin: 100px auto; padding: 20px; text-align: center; border-radius: 5px; }
+        .close { color: #aaa; float: right; font-size: 28px; cursor: pointer; }
+        .close:hover { color: black; }
+        .flatpickr-input { padding: 5px; width: 200px; margin: 10px; }
+        input[type="submit"] { padding: 10px 20px; background-color: #007bff; color: white; border: none; cursor: pointer; }
+        input[type="submit"]:hover { background-color: #0056b3; }
+        .flatpickr-day.disabled { 
+            background-color: #f0f0f0; 
+            color: #999; 
+            cursor: not-allowed; 
+        }
+        .error-message { color: red; display: none; margin-top: 5px; }
+        .invalid { border: 1px solid red; }
+    </style>
+</head>
+<body>
+    <table>
+        <tr>
+            <th>Price</th>
+            <th>Type</th>
+            <th>Details</th>
+            <th>Action</th>
+        </tr>
+        {% for slot in ChargingSlotData %}
+        <tr>
+            <td>{{ slot.slot_price }}</td>
+            <td>{{ slot.slot_type.type_name }}</td>
+            <td>{{ slot.slot_details }}</td>
+            <td>
+                <a onclick="openModal('{{ slot.id }}', '{{ slot.slot_details|escapejs }}', '{{ slot.slot_price }}')">Book</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="4">No slots available</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <div id="bookingModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">×</span>
+            <h2>Book Charging Slot</h2>
+            <p id="slotDetails"></p>
+            <p id="slotPrice"></p>
+            <form method="POST" action="{% url 'User:bookChargingSlot' %}" id="bookingForm" novalidate>
+                {% csrf_token %}
+                <input type="hidden" id="slotId" name="slot_id">
+                <label for="booking_date">Select Booking Date:</label>
+                <input 
+                    type="text" 
+                    id="booking_date" 
+                    name="booking_date" 
+                    required
+                    pattern="\d{4}-\d{2}-\d{2}"
+                    placeholder="YYYY-MM-DD"
+                    aria-describedby="date-error"
+                >
+                <span id="date-error" class="error-message">Please select a valid date</span>
+                <input type="submit" value="Confirm Booking" id="submitBtn">
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script>
+        let flatpickrInstance = null;
+        let currentSlotId = null;
+        const bookedDates = {{ booked_dates|safe }};
+
+        function openModal(slotId, slotDetails, slotPrice) {
+            currentSlotId = slotId;
+            document.getElementById('slotId').value = slotId;
+            document.getElementById('slotDetails').innerText = "Slot Details: " + slotDetails;
+            document.getElementById('slotPrice').innerText = "Price: $" + slotPrice;
+            document.getElementById('bookingModal').style.display = 'block';
+            
+            initializeDatePicker(bookedDates);
+            validateForm(); // Initial validation
+        }
+
+        function initializeDatePicker(bookedDates) {
+            if (flatpickrInstance) {
+                flatpickrInstance.destroy();
+            }
+
+            flatpickrInstance = flatpickr("#booking_date", {
+                dateFormat: "Y-m-d",
+                minDate: "today",
+                disable: bookedDates.map(date => new Date(date)),
+                onReady: function(selectedDates, dateStr, instance) {
+                    instance.calendarContainer.style.display = 'block';
+                },
+                onChange: function(selectedDates, dateStr, instance) {
+                    validateDate(dateStr);
+                },
+                onOpen: function(selectedDates, dateStr, instance) {
+                    console.log('Disabled dates:', bookedDates);
+                }
+            });
+        }
+
+        function validateDate(dateStr) {
+            const dateInput = document.getElementById('booking_date');
+            const errorSpan = document.getElementById('date-error');
+            const datePattern = /^\d{4}-\d{2}-\d{2}$/;
+            const submitBtn = document.getElementById('submitBtn');
+            
+            if (!dateStr) {
+                dateInput.classList.add('invalid');
+                errorSpan.textContent = "Please select a date";
+                errorSpan.style.display = 'block';
+                submitBtn.disabled = true;
+                return false;
+            }
+            
+            if (!datePattern.test(dateStr)) {
+                dateInput.classList.add('invalid');
+                errorSpan.textContent = "Invalid date format (use YYYY-MM-DD)";
+                errorSpan.style.display = 'block';
+                submitBtn.disabled = true;
+                return false;
+            }
+
+            const selectedDate = new Date(dateStr);
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            
+            if (selectedDate < today) {
+                dateInput.classList.add('invalid');
+                errorSpan.textContent = "Cannot select past dates";
+                errorSpan.style.display = 'block';
+                submitBtn.disabled = true;
+                return false;
+            }
+
+            if (bookedDates.includes(dateStr)) {
+                dateInput.classList.add('invalid');
+                errorSpan.textContent = "This date is already booked";
+                errorSpan.style.display = 'block';
+                submitBtn.disabled = true;
+                return false;
+            }
+
+            dateInput.classList.remove('invalid');
+            errorSpan.style.display = 'none';
+            submitBtn.disabled = false;
+            return true;
+        }
+
+        function validateForm() {
+            const form = document.getElementById('bookingForm');
+            form.addEventListener('submit', function(event) {
+                const dateInput = document.getElementById('booking_date');
+                if (!validateDate(dateInput.value)) {
+                    event.preventDefault();
+                }
+            });
+            
+            // Real-time validation
+            const dateInput = document.getElementById('booking_date');
+            dateInput.addEventListener('input', function() {
+                validateDate(this.value);
+            });
+        }
+
+        function closeModal() {
+            document.getElementById('bookingModal').style.display = 'none';
+            if (flatpickrInstance) {
+                flatpickrInstance.destroy();
+                flatpickrInstance = null;
+            }
+            document.getElementById('booking_date').value = '';
+            document.getElementById('date-error').style.display = 'none';
+            document.getElementById('booking_date').classList.remove('invalid');
+            document.getElementById('submitBtn').disabled = false;
+            currentSlotId = null;
+        }
+
+        window.onclick = function(event) {
+            var modal = document.getElementById('bookingModal');
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile</title>
+</head>
+<body>
+    <div class="container-fluid d-bg-image">
+        <div class="d-profile">
+            <table border="1" class="d-card" style="color: black;" align="center" cellpadding="10px">
+                <tr>
+                    <td>Name</td>
+                    <td>{{ data.powerstation_name }}</td>
+                </tr>
+                <tr>
+                    <td>Email</td>
+                    <td>{{ data.powerstation_email }}</td>
+                </tr>
+                <tr>
+                    <td>Address</td>
+                    <td>{{ data.powerstation_address }}</td>
+                </tr>
+                <tr>
+                    <td colspan="2" align="center">
+                        <a href="{% url 'PowerStation:edit_profile' %}" class="d-card-button">Edit Profile</a>
+                        <a href="{% url 'PowerStation:change_password' %}" class="d-card-button">Change Password</a>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brand Management</title>
+</head>
+<body>
+    <h1 align="center">Brand Management</h1>
+    <br>
+
+    <!-- Add Brand Form -->
+    <form method="post">
+        {% csrf_token %}
+        <table align="center" border="1" cellpadding="10">
+            <tr>
+                <td>Brand Name</td>
+                <td><input type="text" name="txtbrandname" value="{{ brand.brand_name }}" placeholder="Enter Brand Name" required></td>
+            </tr>
+            <tr>
+                <td colspan="2" align="center">
+                    <input type="submit" value="Add Brand">
+                </td>
+            </tr>
+        </table>
+    </form>
+    <br>
+
+    <!-- Brand List Table -->
+    <table border="2" align="center" cellpadding="10">
+        <tr>
+            <th>Sl.No</th>
+            <th>Brand Name</th>
+            <th>Action</th>
+        </tr>
+        {% for brand in brands %}
+        <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ brand.brand_name }}</td>
+            <td>
+                <a href="{% url 'Admin:updateBrand' brand.id %}">Edit</a>
+                <a href="{% url 'Admin:deleteBrand' brand.id %}">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

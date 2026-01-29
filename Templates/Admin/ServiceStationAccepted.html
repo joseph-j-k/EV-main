@@ -1,0 +1,38 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Service Station Verification</title>
+   
+</head>
+<body>
+    <table border="1" align="center">
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Address</th>
+            <th>Lat & Long</th>
+            <th>Photo</th>
+            <th>Proof</th>
+            <th>Action</th>
+        </tr>
+        {% for station in ServiceStationData %}
+        <tr>
+            <td>{{ station.servicestation_name }}</td>
+            <td>{{ station.servicestation_email }}</td>
+            <td>{{ station.servicestation_address }}</td>
+            <td>{{ station.servicestation_lat }}, {{ station.servicestation_log }}</td>
+            <td><img src="{{ station.servicestation_photo.url }}" width="150" height="150" alt="Photo"></td>
+            <td><a href="{{ station.servicestation_proof.url }}" download><img src="{{ station.servicestation_proof.url }}" width="150" height="150" alt="Proof"></a></td>
+            <td>
+                <a href="{% url 'Admin:acceptServiceStation' station.id %}">Accept</a> |
+                <a href="{% url 'Admin:rejectServiceStation' station.id %}">Reject</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
+

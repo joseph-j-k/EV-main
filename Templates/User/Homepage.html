@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+      <!-- User-Facing Links -->
+      
+
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        h1 {
+            color: #333;
+        }
+        a {
+            display: block;
+            margin: 5px 0;
+            text-decoration: none;
+            color: #007BFF;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        h2 {
+            margin-top: 20px;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+    <h1>Welcome</h1>
+
+    <!-- Existing Links -->
+    <a href="{% url 'User:my_profile' %}">My Profile</a>
+    <a href="{% url 'User:edit_profile' %}">Edit Profile</a>
+    <a href="{% url 'User:change_password' %}">Change Password</a>
+    <a href="{% url 'User:complaint_page' %}">Complaint</a>
+
+    <h2>User Views</h2>
+    <a href="{% url 'User:ViewChargingStation' %}">View Accepted Charging Stations</a>
+    <a href="{% url 'User:ViewServiceStation' %}">View Accepted Service Stations</a>
+    <a href="{% url 'User:ViewParkingStation' %}">View Accepted Parking Stations</a>
+
+  
+  
+</body>
+</html>

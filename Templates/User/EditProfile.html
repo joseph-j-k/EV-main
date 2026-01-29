@@ -1,0 +1,51 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Profile</title>
+    <style>
+        .container { max-width: 600px; margin: 50px auto; padding: 20px; background: #fff; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        table { width: 100%; border-collapse: collapse; }
+        td { padding: 10px; }
+        input, textarea { width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px; }
+        .button { padding: 10px 20px; background-color: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        .button:hover { background-color: #0056b3; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2 align="center">Edit Profile</h2>
+        {% if messages %}
+            {% for message in messages %}
+                <div style="color: {% if message.tags == 'success' %}green{% else %}red{% endif %}; text-align: center;">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+        <form action="" method="post">
+            {% csrf_token %}
+            <table border="1" align="center">
+                <tr>
+                    <td>Name</td>
+                    <td><input type="text" name="txtname" value="{{ prodata.user_name }}" required></td>
+                </tr>
+                <tr>
+                    <td>Email</td>
+                    <td><input type="email" name="txtemail" value="{{ prodata.user_email }}" required></td>
+                </tr>
+                <tr>
+                    <td>Address</td>
+                    <td><textarea name="txtaddress" required>{{ prodata.user_address }}</textarea></td>
+                </tr>
+                <tr>
+                    <td colspan="2" align="center">
+                        <input type="submit" value="Update" class="button">
+                    </td>
+                </tr>
+            </table>
+        </form>
+    </div>
+</body>
+</html>

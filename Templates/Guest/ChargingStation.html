@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Charging Station Registration</title>
+</head>
+<body>
+    <h3 align="center">Charging Station Registration</h3>
+    
+    <!-- Display messages -->
+    {% if messages %}
+        {% for message in messages %}
+            <script>
+                alert("{{ message }}");
+            </script>
+        {% endfor %}
+    {% endif %}
+
+    <form action="" method="post" enctype="multipart/form-data" id="registrationForm">
+        {% csrf_token %}
+        <table align="center" border="1">
+            <tr>
+                <td>Name</td>
+                <td><input type="text" name="name" required title="Name Allows Only Alphabets, Spaces and First Letter Must Be Capital Letter" pattern="^[A-Z]+[a-zA-Z ]*$"></td>
+            </tr>
+            <tr>
+                <td>Email</td>
+                <td><input type="email" name="email" required></td>
+            </tr>
+            <tr>
+                <td>Address</td>
+                <td><textarea name="txtaddress" rows="6" required></textarea></td>
+            </tr>
+            <tr>
+                <td>Password</td>
+                <td><input type="password" name="password" pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}" title="Must contain at least one number and one uppercase and lowercase letter, and at least 8 or more characters" required></td>
+            </tr>
+            <tr>
+                <td>Photo</td>
+                <td><input type="file" name="txtphoto" required></td>
+            </tr>
+            <tr>
+                <td>Proof</td>
+                <td><input type="file" name="txtproof" required></td>
+            </tr>
+            <!-- Hidden fields for latitude and longitude -->
+            <tr>
+                <td>Latitude</td>
+                <td><input type="text" name="latitude" id="latitude" readonly></td>
+            </tr>
+            <tr>
+                <td>Longitude</td>
+                <td><input type="text" name="longitude" id="longitude" readonly></td>
+            </tr>
+            <tr>
+                <td colspan="2" align="center"><input type="submit" value="Submit"></td>
+            </tr>
+        </table>
+    </form>
+
+    <script>
+        // Function to get current location
+        function getLocation() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(showPosition, showError);
+            } else {
+                alert("Geolocation is not supported by this browser.");
+                document.getElementById("latitude").value = "0.0";
+                document.getElementById("longitude").value = "0.0";
+            }
+        }
+
+        // Success callback to display position
+        function showPosition(position) {
+            const latitude = position.coords.latitude;
+            const longitude = position.coords.longitude;
+            document.getElementById("latitude").value = latitude;
+            document.getElementById("longitude").value = longitude;
+            console.log(`Detected location: Latitude ${latitude}, Longitude ${longitude}`);
+        }
+
+        // Error callback for geolocation
+        function showError(error) {
+            switch(error.code) {
+                case error.PERMISSION_DENIED:
+                    cons("User denied the request for Geolocation. Using default coordinates (0.0, 0.0).");
+                    break;
+                case error.POSITION_UNAVAILABLE:
+                    alert("Location information is unavailable. Using default coordinates (0.0, 0.0).");
+                    break;
+                case error.TIMEOUT:
+                    alert("The request to get user location timed out. Using default coordinates (0.0, 0.0).");
+                    break;
+                case error.UNKNOWN_ERROR:
+                    alert("An unknown error occurred. Using default coordinates (0.0, 0.0).");
+                    break;
+            }
+            document.getElementById("latitude").value = "0.0";
+            document.getElementById("longitude").value = "0.0";
+        }
+
+        // Get location when the page loads
+        window.onload = getLocation;
+
+        // Optional: Prevent form submission if location isn't set (you can remove this if not needed)
+        document.getElementById("registrationForm").onsubmit = function() {
+            const lat = document.getElementById("latitude").value;
+            const lon = document.getElementById("longitude").value;
+            if (!lat || !lon) {
+                alert("Please allow location access or wait for it to load before submitting.");
+                return false; // Prevent form submission
+            }
+            return true; // Allow form submission
+        };
+    </script>
+</body>
+</html>

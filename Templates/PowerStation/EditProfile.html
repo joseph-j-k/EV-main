@@ -1,0 +1,41 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Profile</title>
+</head>
+<body>
+    <div class="container-fluid d-bg-image">
+        <form action="" method="post">
+            {% csrf_token %}
+            <div class="d-profile">
+                <table  border="1" class="d-card" style="color: black;" align="center" cellpadding="10px">
+                    <tr>
+                        <td>Name</td>
+                        <td><input type="text" class="textbox" name="txtname" value="{{ prodata.powerstation_name }}"></td>
+                    </tr>
+                    <tr>
+                        <td>Email</td>
+                        <td><input type="email" class="textbox" name="txtemail" value="{{ prodata.powerstation_email }}"></td>
+                    </tr>
+                    <tr>
+                        <td>Address</td>
+                        <td><textarea class="textbox" name="txtaddress">{{ prodata.powerstation_address }}</textarea></td>
+                    </tr>
+                    <tr>
+                        <td colspan="2" align="center"><input class="d-card-button" type="submit" value="Update"></td>
+                    </tr>
+                </table>
+            </div>
+        </form>
+    </div>
+    {% if msg %}
+    <script>
+        alert("{{ msg }}");
+        window.location = "{% url 'PowerStation:my_profile' %}";
+    </script>
+    {% endif %}
+</body>
+</html>

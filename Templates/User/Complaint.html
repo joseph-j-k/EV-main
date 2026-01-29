@@ -1,0 +1,62 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complaint Management</title>
+    
+</head>
+<body>
+        
+        <h2 align="center">Submit a Complaint</h2>
+        <form action="" method="post">
+            {% csrf_token %}
+            <table align="center" border="1">
+                <tr>
+                    <td>Title</td>
+                    <td><input type="text" name="txttitle" placeholder="Enter Complaint Subject" required></td>
+                </tr>
+                <tr>
+                    <td>Details</td>
+                    <td><textarea name="txtcomplaint" id="txtcomplaint" placeholder="Describe your complaint..."></textarea></td>
+                </tr>
+                <tr>
+                    <td colspan="2" align="center">
+                        <input type="submit" name="btnsubmit" value="Save">
+                        <input type="reset" name="btncancel" value="Cancel">
+                    </td>
+                </tr>
+            </table>
+        </form>
+
+        <h2 align="center">Your Complaints</h2>
+        <table align="center" border="1">
+            <tr>
+                <th>Sl.No</th>
+                <th>Title</th>
+                <th>Complaint</th>
+                <th>Post Date</th>
+                <th>Reply</th>
+                <th>Reply Date</th>
+                <th>Action</th>
+            </tr>
+            {% for i in data %}
+            <tr>
+                <td>{{forloop.counter}}</td>
+                <td>{{i.complaint_title}}</td>
+                <td>{{i.complaint_details}}</td>
+                <td>{{i.complaint_postdate}}</td>
+                <td>{{i.complaint_reply|default:"No reply yet"}}</td>
+                <td>{{i.complaint_replydate|default:"-"}}</td>
+                <td>
+                    <a href="{% url 'User:delComplaint' i.id %}">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+</body>
+</html>
+

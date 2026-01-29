@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        h1 {
+            color: #333;
+        }
+        a {
+            display: block;
+            margin: 5px 0;
+            text-decoration: none;
+            color: #007BFF;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        h2 {
+            margin-top: 20px;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+    <h1>Welcome</h1>
+
+    <!-- Existing Links -->
+    <a href="{% url 'Admin:AdminPage' %}">Admin Registration</a>
+    <a href="{% url 'Admin:BrandPage' %}">Brand</a>
+    <a href="{% url 'Admin:TypePage' %}">Type</a>
+
+    <!-- Charging Station Admin Links -->
+    <h2>Charging Station Management</h2>
+    <a href="{% url 'Admin:ChargingStationVerification' %}">Charging Station Verification (Pending)</a>
+    <a href="{% url 'Admin:ChargingStationAccepted' %}">Charging Station Accepted</a>
+    <a href="{% url 'Admin:ChargingStationRejected' %}">Charging Station Rejected</a>
+
+    <!-- Service Station Admin Links -->
+    <h2>Service Station Management</h2>
+    <a href="{% url 'Admin:ServiceStationVerification' %}">Service Station Verification (Pending)</a>
+    <a href="{% url 'Admin:ServiceStationAccepted' %}">Service Station Accepted</a>
+    <a href="{% url 'Admin:ServiceStationRejected' %}">Service Station Rejected</a>
+
+    <!-- Parking Station Admin Links -->
+    <h2>Parking Station Management</h2>
+    <a href="{% url 'Admin:ParkingStationVerification' %}">Parking Station Verification (Pending)</a>
+    <a href="{% url 'Admin:ParkingStationAccepted' %}">Parking Station Accepted</a>
+    <a href="{% url 'Admin:ParkingStationRejected' %}">Parking Station Rejected</a>
+
+  
+</body>
+</html>
